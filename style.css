@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+/* 
+ * ESTILO ADICIONAL E CUSTOMIZAÇÃO DE TEMAS
+ * Projeto Agrinho 2026 - Subcategoria 3 - Ensino Médio
+ * Tema: "Agro forte, futuro sustentável: equilíbrio entre produção e meio ambiente"
+ */
+
+/* Tipologia e Fontes modernas */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono: 'Fira Code', monospace;
+  
+  /* Definição de Variáveis de Cores Primárias do Tema */
+  --color-primary-base: var(--p-base);
+  --color-primary-hover: var(--p-hover);
+  --color-primary-accent: var(--p-accent);
+  --color-primary-glow: var(--p-glow);
+  
+  --color-bg-base: var(--bg-base);
+  --color-bg-card: var(--bg-card);
+  --color-text-main: var(--text-main);
+  --color-text-muted: var(--text-muted);
+  --color-border-color: var(--border-color);
+}
+
+/* Configurações de Variáveis de Temas (Custom Theme System) */
+:root {
+  /* Tema Verde Padrão (Natureza) */
+  --p-base: #10b981;       /* Emerald 500 */
+  --p-hover: #059669;      /* Emerald 600 */
+  --p-accent: #34d399;     /* Emerald 400 */
+  --p-glow: rgba(16, 185, 129, 0.15);
+  
+  --bg-base: #f8fafc;      /* Slate 50 */
+  --bg-card: #ffffff;
+  --text-main: #0f172a;    /* Slate 900 */
+  --text-muted: #475569;   /* Slate 600 */
+  --border-color: #e2e8f0; /* Slate 200 */
+  
+  scroll-behavior: smooth;
+}
+
+/* Modo Escuro (Clássico - Aplicado no elemento <html> com classe .dark) */
+html.dark {
+  --bg-base: #0b0f19;      /* Blue Dark 950 */
+  --bg-card: #131b2e;      /* Blue Dark 900 */
+  --text-main: #f1f5f9;    /* Slate 100 */
+  --text-muted: #94a3b8;   /* Slate 400 */
+  --border-color: #1e293b; /* Slate 800 */
+  --p-glow: rgba(16, 185, 129, 0.25);
+}
+
+/* Tema Terra (Cerrado/Argila) */
+html.theme-terra {
+  --p-base: #ca8a04;       /* Yellow 600 */
+  --p-hover: #a16207;      /* Yellow 700 */
+  --p-accent: #eab308;     /* Yellow 500 */
+  --p-glow: rgba(202, 138, 4, 0.15);
+}
+html.theme-terra.dark {
+  --bg-base: #110e08;      
+  --bg-card: #1c1810;      
+  --text-main: #fef08a;    
+  --text-muted: #ca8a04;   
+  --border-color: #2e2514; 
+  --p-glow: rgba(202, 138, 4, 0.25);
+}
+
+/* Tema Água (Hidrografia) */
+html.theme-agua {
+  --p-base: #0284c7;       /* Sky 600 */
+  --p-hover: #0369a1;      /* Sky 700 */
+  --p-accent: #38bdf8;     /* Sky 400 */
+  --p-glow: rgba(2, 132, 199, 0.15);
+}
+html.theme-agua.dark {
+  --bg-base: #08111e;      
+  --bg-card: #0e1d32;      
+  --text-main: #e0f2fe;    
+  --text-muted: #38bdf8;   
+  --border-color: #122c4d; 
+  --p-glow: rgba(2, 132, 199, 0.25);
+}
+
+/* Transições de Cores para o Tema Ativo */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-base);
+  color: var(--color-text-main);
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+  overflow-x: hidden;
+}
+
+/* Estilos Globais Suaves */
+.card-glass {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border-color);
+  border-radius: 1rem;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+}
+
+html.dark .card-glass {
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px -4px var(--color-primary-glow);
+  border-color: var(--color-primary-base);
+}
+
+/* Botão Flutuante Voltar ao Topo */
+#btn-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 50;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.8);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#btn-top.active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+#btn-top:hover {
+  transform: translateY(-4px) scale(1.05);
+}
+
+/* Feedback do Quiz e Simulador */
+.option-btn {
+  border: 2px solid var(--border-color);
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  transition: all 0.2s ease-out;
+}
+
+.option-btn:hover {
+  border-color: var(--p-base);
+  background-color: var(--p-glow);
+}
+
+.option-btn.selected {
+  border-color: var(--p-base);
+  background-color: var(--p-base);
+  color: #ffffff;
+}
+
+/* Estilo do Slider de Alcance Customizado */
+.range-slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 10px;
+  background: var(--color-border-color);
+  outline: none;
+  transition: background 0.3s;
+}
+
+.range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-primary-base);
+  cursor: pointer;
+  box-shadow: 0 0 10px var(--color-primary-base);
+  transition: transform 0.1s ease;
+}
+
+.range-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Estilização dos Gráficos SVG interativos criados com JS */
+.chart-bar {
+  transition: height 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Custom indicator animations */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 5px var(--color-primary-base);
+  }
+  50% {
+    box-shadow: 0 0 20px var(--color-primary-accent);
+  }
+}
+
+.glow-active {
+  animation: pulseGlow 2s infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-base);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-color);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-base);
+}

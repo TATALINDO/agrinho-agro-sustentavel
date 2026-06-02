@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="pt-BR" class="theme-verde">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agrinho 2026 — Agro Sustentável</title>
+    
+    <!-- Link para o arquivo de estilo customizado do projeto -->
+    <link rel="stylesheet" href="/src/style.css" />
+    
+    <!-- GSAP (GreenSock) para animações de altíssima performance no navegador -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <!-- Lucide Icons para carregar os ícones mais bonitos e modernos -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body class="bg-bg-base text-text-main font-sans selection:bg-primary-base selection:text-white transition-colors duration-300">
+
+    <!-- HEADER / MENU DE NAVEGAÇÃO SUPERIOR -->
+    <header id="nav-header" class="fixed top-0 left-0 w-full z-50 transition-all duration-300">
+      <div id="nav-container" class="max-w-7xl mx-auto px-4 md:px-8 py-4 flex items-center justify-between">
+        
+        <!-- Logo e Título com Icone -->
+        <a id="nav-logo" href="#" class="flex items-center gap-2 md:gap-3 group focus:outline-none">
+          <div class="p-2 bg-primary-base text-white rounded-xl shadow-md shadow-primary-glow group-hover:scale-105 transition-all">
+            <i data-lucide="sprout" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <span class="text-lg md:text-xl font-extrabold font-display tracking-tight text-text-main group-hover:text-primary-base transitionS">
+              AGRO<span class="text-primary-base">SUSTENTÁVEL</span>
+            </span>
+            <span class="block text-[9px] md:text-[10px] uppercase tracking-wider font-bold text-text-muted">Concurso Agrinho 2026</span>
+          </div>
+        </a>
+
+        <!-- Navegação Principal Desktop -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-text-muted">
+          <a href="#section-simulador" class="hover:text-primary-base transition">Simulador</a>
+          <a href="#section-calculadora" class="hover:text-primary-base transition">Calculadora</a>
+          <a href="#section-quiz" class="hover:text-primary-base transition">Quiz Desafio</a>
+          <a href="#section-estatisticas" class="hover:text-primary-base transition">Estatísticas</a>
+        </nav>
+
+        <!-- Sistemas de Configurações (Tema e Modo Escuro) -->
+        <div class="flex items-center gap-3">
+          
+          <!-- Seletor Rápido de Paleta Temática -->
+          <div class="hidden md:flex items-center gap-1.5 px-2 py-1.5 bg-bg-card rounded-xl border border-border-color">
+            <button class="theme-picker-btn w-5 h-5 rounded-full bg-emerald-500 cursor-pointer ring-4 ring-emerald-400" data-theme="verde" title="Tema Verde"></button>
+            <button class="theme-picker-btn w-5 h-5 rounded-full bg-amber-600 cursor-pointer" data-theme="terra" title="Tema Terra / Cerrado"></button>
+            <button class="theme-picker-btn w-5 h-5 rounded-full bg-sky-600 cursor-pointer" data-theme="agua" title="Tema Água / Hidrografia"></button>
+          </div>
+
+          <!-- Ajuste de Fonte (Acessibilidade) -->
+          <div class="hidden sm:flex items-center gap-1 px-1.5 py-1 bg-bg-card rounded-xl border border-border-color text-xs">
+            <button id="font-decrease" class="p-1 px-2.5 hover:bg-border-color rounded font-bold cursor-pointer text-text-muted transition" title="Diminuir Fonte (Acessibilidade)">A-</button>
+            <button id="font-increase" class="p-1 px-2.5 hover:bg-border-color rounded font-bold cursor-pointer text-text-muted transition" title="Aumentar Fonte (Acessibilidade)">A+</button>
+          </div>
+
+          <!-- Botão Modo Escuro -->
+          <button id="theme-toggle" class="p-2.5 bg-bg-card hover:bg-border-color rounded-xl border border-border-color text-text-muted cursor-pointer transition" title="Alternar Modo Escuro">
+            <i id="dark-icon" data-lucide="moon" class="w-5 h-5"></i>
+            <i id="light-icon" data-lucide="sun" class="w-5 h-5 hidden"></i>
+          </button>
+
+          <!-- Menu Hamburger Mobile -->
+          <button id="mobile-menu-toggle" class="lg:hidden p-2.5 bg-bg-card hover:bg-border-color rounded-xl border border-border-color text-text-muted cursor-pointer" title="Menu de Navegação">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- MENU MOBILE DRAWER (RESPONSIVO) -->
+    <div id="mobile-menu" class="hidden fixed top-20 left-0 w-full bg-bg-card border-b border-border-color z-40 lg:hidden shadow-xl py-6 px-6 flex flex-col gap-4 animate-fade-in transition-all">
+      <a href="#section-simulador" class="text-base font-bold text-text-main hover:text-primary-base transition">Simulador Ecológico</a>
+      <a href="#section-calculadora" class="text-base font-bold text-text-main hover:text-primary-base transition">Calculadora de Pegada</a>
+      <a href="#section-quiz" class="text-base font-bold text-text-main hover:text-primary-base transition">Quiz Educacional</a>
+      <a href="#section-estatisticas" class="text-base font-bold text-text-main hover:text-primary-base transition">Dados e Gráficos</a>
+      
+      <!-- Seletor de cores mobile -->
+      <div class="flex items-center gap-3 pt-3 border-t border-border-color">
+        <span class="text-xs font-bold text-text-muted">Mudar Paleta:</span>
+        <div class="flex gap-2">
+          <button class="theme-picker-btn w-6 h-6 rounded-full bg-emerald-500" data-theme="verde"></button>
+          <button class="theme-picker-btn w-6 h-6 rounded-full bg-amber-600" data-theme="terra"></button>
+          <button class="theme-picker-btn w-6 h-6 rounded-full bg-sky-600" data-theme="agua"></button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- HERO SECTION / SEÇÃO DE INTRODUÇÃO PRINCIPAL -->
+    <section id="hero" class="relative pt-32 pb-20 md:py-40 overflow-hidden">
+      <!-- Decorações de fundo orgânicas minimalistas -->
+      <div class="absolute top-1/4 left-1/10 w-96 h-96 bg-primary-glow blur-3xl rounded-full opacity-40 pointer-events-none"></div>
+      <div class="absolute bottom-1/4 right-1/10 w-80 h-80 bg-primary-glow blur-3xl rounded-full opacity-30 pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 md:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Bloco de Textos da Esquerda -->
+        <div class="lg:col-span-7 flex flex-col items-start gap-6">
+          
+          <div class="hero-animate-title inline-flex items-center gap-2 px-3 py-1 bg-primary-glow text-primary-base border border-primary-base/20 rounded-full text-xs font-extrabold uppercase tracking-widest leading-none">
+            <i data-lucide="award" class="w-4 h-4"></i> Subcategoria 3 — Ensino Médio
+          </div>
+          
+          <h1 class="hero-animate-title text-4xl sm:text-5xl md:text-6xl font-extrabold font-display leading-[1.1] tracking-tight">
+            Agro Forte, <br />
+            <span class="text-primary-base">Futuro Sustentável</span>
+          </h1>
+          
+          <p class="hero-animate-title text-base sm:text-lg text-text-muted max-w-xl leading-relaxed">
+            Como encontrar o equilíbrio dinâmico entre produzir alimentos abundantes e conservar nossos mananciais, solos e ar? Explore nosso simulador iterativo, calcule sua pegada de carbono e domine as melhores práticas para a agricultura paranaense de 2026.
+          </p>
+
+          <!-- Card de Boas-Vindas Personalizado (Rubrica Usabilidade Nível 4) -->
+          <div class="hero-animate-title w-full max-w-md p-4 bg-bg-card border border-border-color rounded-2xl flex flex-col gap-3 shadow-md">
+            <div id="greeting-box" class="text-sm font-bold text-text-main flex items-center gap-2">
+              <i data-lucide="user-check" class="w-4 h-4 text-primary-base"></i>
+              <span id="greeting-text">Olá, visitante! Digite seu nome para se identificar:</span>
+            </div>
+            <div class="flex gap-2">
+              <input type="text" id="user-name-input" placeholder="Seu nome..." class="flex-1 px-3 py-2 text-sm bg-bg-base border border-border-color rounded-xl focus:outline-none focus:border-primary-base font-semibold" />
+              <button id="btn-save-name" class="px-4 py-2 bg-primary-base hover:bg-primary-hover text-white text-xs font-bold uppercase rounded-xl transition cursor-pointer">Salvar</button>
+            </div>
+          </div>
+
+          <div class="hero-animate-title flex flex-wrap gap-4 pt-2 w-full sm:w-auto">
+            <a href="#section-simulador" class="px-7 py-3.5 bg-primary-base hover:bg-primary-hover text-white font-bold rounded-xl shadow-lg shadow-primary-glow flex items-center justify-center gap-2 transition cursor-pointer">
+              Iniciar Simulador <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </a>
+            <a href="#section-quiz" class="px-7 py-3.5 bg-bg-card hover:bg-border-color text-text-main font-bold rounded-xl border border-border-color flex items-center justify-center gap-2 transition cursor-pointer">
+              Testar Conhecimentos
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Bloco Visual Bento Grid da Direita -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+          
+          <div class="hero-animate-card card-glass p-6 flex flex-col justify-between aspect-square">
+            <div class="p-3 bg-emerald-500/10 text-emerald-500 rounded-xl self-start">
+              <i data-lucide="shield" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold font-display tracking-tight leading-tight">Preservação</h3>
+              <p class="text-xs text-text-muted mt-2 leading-relaxed">O Código Florestal e as reservas de APPs mantêm polinizadores locais perto das plantações ricas.</p>
+            </div>
+          </div>
+
+          <div class="hero-animate-card card-glass p-6 flex flex-col justify-between aspect-square mt-6">
+            <div class="p-3 bg-cyan-500/10 text-cyan-500 rounded-xl self-start">
+              <i data-lucide="droplet" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold font-display tracking-tight leading-tight">Uso da Água</h3>
+              <p class="text-xs text-text-muted mt-2 leading-relaxed">Gotejamento de precisão e sensores evitam evaporação excessiva, poupando em até 60% os lençóis.</p>
+            </div>
+          </div>
+
+          <div class="hero-animate-card card-glass p-6 flex flex-col justify-between aspect-square -mt-6">
+            <div class="p-3 bg-amber-500/10 text-amber-500 rounded-xl self-start">
+              <i data-lucide="sun" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold font-display tracking-tight leading-tight">Agro-Solar</h3>
+              <p class="text-xs text-text-muted mt-2 leading-relaxed">Matrizes fotovoltaicas e biomassa substituem geradores a diesel, neutralizando as emissões rurais.</p>
+            </div>
+          </div>
+
+          <div class="hero-animate-card card-glass p-6 flex flex-col justify-between aspect-square">
+            <div class="p-3 bg-primary-base/20 text-primary-base rounded-xl self-start">
+              <i data-lucide="activity" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold font-display tracking-tight leading-tight">Produção</h3>
+              <p class="text-xs text-text-muted mt-2 leading-relaxed">Plantio Direto deita sementes sem as arar, garantindo mais safras recordes com solo fértil.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- SECTION: O GRANDE SIMULADOR DE PRÁTICAS AGRÍCOLAS -->
+    <section id="section-simulador" class="py-20 bg-bg-card/50 border-y border-border-color relative">
+      <div class="max-w-7xl mx-auto px-4 md:px-8">
+        
+        <!-- Cabeçalho de Seção com ID para GSAP -->
+        <div class="scroll-animate-header text-center max-w-2xl mx-auto mb-16">
+          <span class="text-xs font-bold uppercase tracking-widest text-primary-base">Laboratório Científico Interativo</span>
+          <h2 class="text-3xl md:text-4xl font-extrabold font-display tracking-tight mt-2 text-text-main">Simulador Ecológico Agro-Equilíbrio</h2>
+          <p class="text-sm md:text-base text-text-muted mt-3 leading-relaxed">Selecione as decisões operacionais para sua fazenda de 100 hectares e monitore em tempo real o balanço entre colheita abundante e saúde biológica.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Escolhas de Decisões do Usuário (Esquerda) -->
+          <div class="lg:col-span-7 flex flex-col gap-6 scroll-animate-content">
+            
+            <!-- Decisão 1: Preparo do Solo -->
+            <div class="card-glass p-6">
+              <div class="flex gap-4 items-center mb-4">
+                <div class="p-2.5 bg-emerald-500/10 text-primary-base rounded-lg"><i data-lucide="shovel" class="w-5 h-5"></i></div>
+                <h4 class="text-md font-bold font-display tracking-tight uppercase">1. Preparo do Solo e Plantio</h4>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button class="sim-opt option-btn selected p-4 rounded-xl text-left" data-category="sololoop" data-value="sustentavel">
+                  <span class="block font-bold text-sm">Plantio Direto e Rotação</span>
+                  <span class="block text-xs text-text-muted mt-1 leading-snug">Semeadura sob a palhada anterior. Fixa matéria orgânica e reduz erosão.</span>
+                </button>
+                <button class="sim-opt option-btn p-4 rounded-xl text-left" data-category="sololoop" data-value="convencional">
+                  <span class="block font-bold text-sm">Gradeamento e Monocultura</span>
+                  <span class="block text-xs text-text-muted mt-1 leading-snug">Revolvimento agressivo da terra. Alta eficiência imediata, acidez no futuro.</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Decisão 2: Controle de Pragas -->
+            <div class="card-glass p-6">
+              <div class="flex gap-4 items-center mb-4">
+                <div class="p-2.5 bg-amber-500/10 text-amber-500 rounded-lg"><i data-lucide="bug" class="w-5 h-5"></i></div>
+                <h4 class="text-md font-bold font-display tracking-tight uppercase">2. Manejo de Pragas e Vetores</h4>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button class="sim-opt option-btn selected p-4 rounded-xl text-left" data-category="pestcontrol" data-value="sustentavel">
+                  <span class="block font-bold text-sm">Controle Biológico e MIP</span>
+                  <span class="block text-xs text-text-muted mt-1 leading-snug">Uso de inimigos naturais e defensivos orgânicos de precisão no solo.</span>
+                </button>
+                <button class="sim-opt option-btn p-4 rounded-xl text-left" data-category="pestcontrol" data-value="quimico">
+                  <span class="block font-bold text-sm">Pesticidas e Defensivos Massivos</span>
+                  <span class="block text-xs text-text-muted mt-1 leading-snug">Aplicação com aeronaves. Custo rápido menor, elimina polinizadores vitais.</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Decisão 3: Irrigação -->
+            <div class="card-glass p-6">
+              <div class="flex gap-4 items-center mb-4">
+                <div class="p-2.5 bg-cyan-500/10 text-cyan-500 rounded-lg"><i data-lucide="waves" class="w-5 h-5"></i></div>
+                <h4 class="text-md font-bold font-display tracking-tight uppercase">3. Gestão Hídrica de Plantações</h4>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button class="sim-opt option-btn selected p-4 rounded-xl text-left" data-category="water" data-value="eficiente">
+                  <span class="block font-bold text-sm">Gotejamento Automatizado</span>
+                  <span class="block text-xs text-text-muted mt-1 leading-snug">Sensores medem umidade e liberam água direto na raiz nas horas frias.</span>
+                </button>
+                <button class="sim-opt option-btn p-4 rounded-xl text-left" data-category="water" data-value="inundacao">
+                  <span class="block font-bold text-sm">Inundação em Linha / Aspersão</span>
+                  <span class="block text-xs text-text-muted mt-1 leading-snug">Aspersor comum. Elevada taxa de evapotranspiração do solo ao sol quente.</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Decisão 4: Matriz Energética -->
+            <div class="card-glass p-6">
+              <div class="flex gap-4 items-center mb-4">
+                <div class="p-2.5 bg-yellow-500/10 text-yellow-500 rounded-lg"><i data-lucide="zap" class="w-5 h-5"></i></div>
+                <h4 class="text-md font-bold font-display tracking-tight uppercase">4. Matriz de Força Energética</h4>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button class="sim-opt option-btn selected p-4 rounded-xl text-left" data-category="energy" data-value="solar">
+                  <span class="block font-bold text-sm">Painéis Agro-Solares e Biomassa</span>
+                  <span class="block text-xs text-text-muted mt-1 leading-snug">Geração limpa solar descentralizada. Descarbonização e economia.</span>
+                </button>
+                <button class="sim-opt option-btn p-4 rounded-xl text-left" data-category="energy" data-value="diesel">
+                  <span class="block font-bold text-sm">Combustível Diesel e Gerador</span>
+                  <span class="block text-xs text-text-muted mt-1 leading-snug">Dependência total de fósseis convencionais nas bombas de água de pivô.</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Resultados e Veredito Dinâmicos (Direita) -->
+          <div class="lg:col-span-5 sticky top-28 scroll-animate-content">
+            <div class="card-glass p-6 border-2 border-primary-base relative overflow-hidden flex flex-col gap-6">
+              
+              <!-- Decoração Sutil do Selo -->
+              <div class="absolute -top-12 -right-12 w-32 h-32 bg-primary-glow rounded-full blur-xl pointer-events-none"></div>
+
+              <div class="flex flex-col gap-1 z-10">
+                <span class="text-[10px] uppercase tracking-wider font-extrabold text-primary-base">Laudo Geral de Desempenho</span>
+                <h3 class="text-xl md:text-2xl font-black font-display tracking-tight text-text-main">Indicadores Ambientais</h3>
+              </div>
+
+              <!-- Lista de Medidores (%) -->
+              <div class="flex flex-col gap-4">
+                
+                <!-- Barra de Sustentabilidade -->
+                <div id="sim-indicator-sust" class="flex flex-col gap-1">
+                  <div class="flex justify-between items-center text-xs">
+                    <span class="font-bold flex items-center gap-1.5"><i data-lucide="heart" class="w-4 h-4 text-emerald-500"></i> Índice de Sustentabilidade</span>
+                    <span class="progress-numeric-label font-mono font-bold text-emerald-500">80%</span>
+                  </div>
+                  <div class="w-full h-3 bg-border-color rounded-full overflow-hidden">
+                    <div class="progress-val-fill h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 80%"></div>
+                  </div>
+                </div>
+
+                <!-- Barra de Produtividade -->
+                <div id="sim-indicator-prod" class="flex flex-col gap-1">
+                  <div class="flex justify-between items-center text-xs">
+                    <span class="font-bold flex items-center gap-1.5"><i data-lucide="wheat" class="w-4 h-4 text-amber-500"></i> Produtividade Viável</span>
+                    <span class="progress-numeric-label font-mono font-bold text-primary-base">55%</span>
+                  </div>
+                  <div class="w-full h-3 bg-border-color rounded-full overflow-hidden">
+                    <div class="progress-val-fill h-full bg-primary-base rounded-full transition-all duration-500" style="width: 55%"></div>
+                  </div>
+                </div>
+
+                <!-- Barra de Saúde do Solo -->
+                <div id="sim-indicator-solo" class="flex flex-col gap-1">
+                  <div class="flex justify-between items-center text-xs">
+                    <span class="font-bold flex items-center gap-1.5"><i data-lucide="tree-pine" class="w-4 h-4 text-lime-500"></i> Saúde Microbiológica do Solo</span>
+                    <span class="progress-numeric-label font-mono font-bold text-emerald-600">60%</span>
+                  </div>
+                  <div class="w-full h-3 bg-border-color rounded-full overflow-hidden">
+                    <div class="progress-val-fill h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 60%"></div>
+                  </div>
+                </div>
+
+                <!-- Barra de Emissões / Impacto -->
+                <div id="sim-indicator-emiss" class="flex flex-col gap-1">
+                  <div class="flex justify-between items-center text-xs">
+                    <span class="font-bold flex items-center gap-1.5"><i data-lucide="frown" class="w-4 h-4 text-red-400"></i> Impacto Ambiental Bruto</span>
+                    <span class="progress-numeric-label font-mono font-bold text-red-500">25%</span>
+                  </div>
+                  <div class="w-full h-3 bg-border-color rounded-full overflow-hidden">
+                    <div class="progress-val-fill h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 25%"></div>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Cartão de Veredito Crítico Técnico -->
+              <div id="sim-badge-container" class="mt-2 p-5 bg-bg-base rounded-xl border border-border-color flex flex-col gap-2 transition duration-300">
+                <div class="flex items-center gap-2">
+                  <span id="sim-status-feedback" class="inline-flex text-xs font-bold tracking-wider uppercase px-3 py-1 rounded-full bg-emerald-500 text-white">
+                    Fazenda Padrão Ouro 🌱
+                  </span>
+                </div>
+                <p id="sim-dynamic-opinion" class="text-xs md:text-sm text-text-muted leading-relaxed mt-2">
+                  Carregando recomendações do comitê científico da subcategoria Agrinho...
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- SECTION: CALCULADORA DE PEGADA ECOLÓGICA -->
+    <section id="section-calculadora" class="py-20 bg-bg-base">
+      <div class="max-w-7xl mx-auto px-4 md:px-8">
+        
+        <!-- Cabeçalho -->
+        <div class="scroll-animate-header text-center max-w-2xl mx-auto mb-16">
+          <span class="text-xs font-bold uppercase tracking-widest text-primary-base">Gestão de Carbono e Recursos</span>
+          <h2 class="text-3xl md:text-4xl font-extrabold font-display tracking-tight mt-2 text-text-main">Calculadora Ambiental do Campo</h2>
+          <p class="text-sm md:text-base text-text-muted mt-3 leading-relaxed">Avalie o impacto quantificado das principais atividades. Ajuste as alavancas e descubra seu Eco-score e emissões anuais equivalentes.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          
+          <!-- Formulário / Ajustadores (Esquerda) -->
+          <div class="lg:col-span-6 card-glass p-6 md:p-8 flex flex-col gap-6 scroll-animate-content justify-between">
+            <h3 class="text-lg font-bold font-display tracking-tight text-text-main flex items-center gap-2">
+              <i data-lucide="sliders-horizontal" class="w-5 h-5 text-primary-base"></i> Configurações da Propriedade
+            </h3>
+
+            <!-- Input 1: Área -->
+            <div class="flex flex-col gap-2">
+              <div class="flex justify-between items-center">
+                <label for="calc-area" class="text-xs font-bold uppercase tracking-wide text-text-muted">Extensão Rural (Hectares)</label>
+                <span class="text-xs font-mono font-bold bg-primary-glow px-2 py-0.5 rounded text-primary-base"><span id="val-calc-area">100</span> ha</span>
+              </div>
+              <input type="range" id="calc-area" min="10" max="1000" value="100" class="range-slider cursor-pointer" />
+            </div>
+
+            <!-- Input 2: Fertilizantes Nitrogenados -->
+            <div class="flex flex-col gap-2">
+              <div class="flex justify-between items-center">
+                <label for="calc-fert" class="text-xs font-bold uppercase tracking-wide text-text-muted">Uso de Adubo Químico Nitrogênio / ano (kg)</label>
+                <span class="text-xs font-mono font-bold bg-primary-glow px-2 py-0.5 rounded text-primary-base"><span id="val-calc-fert">8000</span> kg</span>
+              </div>
+              <input type="range" id="calc-fert" min="500" max="50000" step="500" value="8000" class="range-slider cursor-pointer" />
+            </div>
+
+            <!-- Input 3: Oleo Diesel -->
+            <div class="flex flex-col gap-2">
+              <div class="flex justify-between items-center">
+                <label for="calc-diesel" class="text-xs font-bold uppercase tracking-wide text-text-muted">Combustível Diesel Maquinários / ano (Litros)</label>
+                <span class="text-xs font-mono font-bold bg-primary-glow px-2 py-0.5 rounded text-primary-base"><span id="val-calc-diesel">5000</span> L</span>
+              </div>
+              <input type="range" id="calc-diesel" min="200" max="25000" step="200" value="5000" class="range-slider cursor-pointer" />
+            </div>
+
+            <!-- Input 4: Consumo Hídrico -->
+            <div class="flex flex-col gap-2">
+              <div class="flex justify-between items-center">
+                <label for="calc-agua" class="text-xs font-bold uppercase tracking-wide text-text-muted">Água de Irrigação / ano (Metros Cúbicos)</label>
+                <span class="text-xs font-mono font-bold bg-primary-glow px-2 py-0.5 rounded text-primary-base"><span id="val-calc-agua">3000</span> m³</span>
+              </div>
+              <input type="range" id="calc-agua" min="500" max="50000" step="500" value="3000" class="range-slider cursor-pointer" />
+            </div>
+
+          </div>
+
+          <!-- Métricas de Resultado Direta (Direita) -->
+          <div class="lg:col-span-6 flex flex-col gap-6 justify-between scroll-animate-content">
+            
+            <div class="card-glass p-6 md:p-8 flex-1 flex flex-col justify-between">
+              
+              <div class="grid grid-cols-2 gap-4">
+                
+                <!-- Métrica 1: CO2eq -->
+                <div class="p-4 bg-bg-base border border-border-color rounded-2xl flex flex-col justify-between">
+                  <span class="text-[10px] uppercase font-bold tracking-wider text-text-muted">Emissões de GEE de Atividades</span>
+                  <div class="mt-4 flex items-baseline gap-1">
+                    <span id="result-co2" class="text-3xl sm:text-4xl font-mono font-black text-text-main">33.4</span>
+                    <span class="text-xs font-bold text-text-muted uppercase">Tons CO2eq</span>
+                  </div>
+                  <p class="text-[10px] text-text-muted leading-tight mt-2 flex items-center gap-1">
+                    <i data-lucide="cloud" class="w-3.5 h-3.5 text-rose-400"></i> Fertilizantes + Diesel de Tratores
+                  </p>
+                </div>
+
+                <!-- Métrica 2: H2O Litros -->
+                <div class="p-4 bg-bg-base border border-border-color rounded-2xl flex flex-col justify-between">
+                  <span class="text-[10px] uppercase font-bold tracking-wider text-text-muted">Pegada Hídrica Direta Anual</span>
+                  <div class="mt-4 flex items-baseline gap-1">
+                    <span id="result-h2o" class="text-3xl sm:text-4xl font-mono font-black text-text-main">3.7</span>
+                    <span class="text-xs font-bold text-text-muted uppercase">Milhões L</span>
+                  </div>
+                  <p class="text-[10px] text-text-muted leading-tight mt-2 flex items-center gap-1">
+                    <i data-lucide="droplet" class="w-3.5 h-3.5 text-sky-400"></i> Despejo em Irrigação
+                  </p>
+                </div>
+
+              </div>
+
+              <!-- Bloco Score de Desempenho Global -->
+              <div class="mt-6 p-5 border border-border-color rounded-2xl flex items-center justify-between">
+                <div>
+                  <h4 class="text-sm font-bold font-display uppercase tracking-wider text-text-main">Bio Score de Equilíbrio</h4>
+                  <p class="text-xs text-text-muted mt-1 leading-snug">Critério integrado de avaliação agronômica paranaense.</p>
+                </div>
+                <div class="flex items-baseline gap-1">
+                  <span id="result-ecoscore" class="text-5xl font-mono font-bold text-emerald-500">80</span>
+                  <span class="text-sm font-bold text-text-muted font-mono">/100</span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Diretrizes de Otimização customizadas (Dynamic alerts list em JS) -->
+            <div id="calc-tips-list" class="flex flex-col gap-3">
+               <!-- Preenchido pelo script de forma dinâmica -->
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- SECTION: QUIZ INTERATIVO DA SUSTENTABILIDADE -->
+    <section id="section-quiz" class="py-20 bg-bg-card/50 border-y border-border-color">
+      <div class="max-w-4xl mx-auto px-4">
+        
+        <!-- Cabeçalho -->
+        <div class="scroll-animate-header text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-primary-base">Quiz Desafio Multidisciplinar</span>
+          <h2 class="text-3xl font-extrabold font-display tracking-tight mt-1 text-text-main">Quiz Agro-Ecológico</h2>
+          <p class="text-sm text-text-muted mt-2 leading-relaxed">Teste seus conhecimentos em conservação ambiental, solos e Código Florestal com nosso quiz dinâmico pedagógico.</p>
+        </div>
+
+        <!-- CONTEINER PRINCIPAL DO QUIZ -->
+        <div class="card-glass p-6 md:p-10 relative overflow-hidden scroll-animate-content">
+          
+          <!-- PASSO I: INTRO / INÍCIO -->
+          <div id="quiz-step-intro" class="flex flex-col items-center text-center py-6 gap-6">
+            <div id="quiz-trophy" class="p-6 bg-primary-glow text-primary-base rounded-full shadow-lg">
+              <i data-lucide="trophy" class="w-16 h-16"></i>
+            </div>
+            <div class="flex flex-col gap-2">
+              <h3 class="text-xl md:text-2xl font-bold font-display text-text-main">Você é um Líder do Agro Sustentável?</h3>
+              <p class="text-sm text-text-muted max-w-lg leading-relaxed mt-1">O Concurso Agrinho seleciona os estudantes de Ensino Médio com maior destreza de equilíbrio rural. Responda 5 questões objetivas e confira sua pontuação.</p>
+            </div>
+            <button id="quiz-btn-start" class="px-8 py-4 bg-primary-base hover:bg-primary-hover text-white text-md font-bold rounded-2xl shadow-lg shadow-primary-glow flex items-center gap-2 cursor-pointer transition">
+              Iniciar o Desafio <i data-lucide="play" class="w-4 h-4 fill-white"></i>
+            </button>
+          </div>
+
+          <!-- PASSO II: JOGO / QUESTIONÁRIO -->
+          <div id="quiz-step-main" class="hidden flex flex-col gap-6">
+            
+            <!-- Barra de Progresso Superior -->
+            <div class="flex items-center justify-between text-xs font-bold text-text-muted border-b border-border-color pb-3">
+              <span>EXAME COGNITIVO</span>
+              <span>QUESTÃO <span id="quiz-current-num">1</span> DE 5</span>
+            </div>
+            <div class="w-full h-1.5 bg-border-color rounded-full overflow-hidden -mt-3">
+              <div id="quiz-pb-fill" class="h-full bg-primary-base transition-all duration-300" style="width: 20%"></div>
+            </div>
+
+            <!-- Título da Pergunta -->
+            <h2 id="quiz-question-prompt" class="text-lg md:text-xl font-bold font-display text-text-main leading-snug mt-3">
+              Carregando enunciado pedagógico do comitê de provas...
+            </h2>
+
+            <!-- Grid de Opções Multiescolha -->
+            <div id="quiz-options-container" class="flex flex-col gap-3 py-2">
+               <!-- Botões criados dinamicamente via script.js -->
+            </div>
+
+            <!-- Gabarito e Explicação Pedagógica Avançada -->
+            <div id="quiz-explicacao-container" class="hidden relative mt-4 p-5 md:p-6 border border-border-color rounded-2xl bg-bg-base/70 transition-all duration-300">
+               <span id="quiz-explicacao-status" class="inline-flex px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500 text-white absolute -top-3 right-6">
+                 Muito bem! Resposta Correta
+               </span>
+               <div class="flex gap-3 mt-1 text-text-muted leading-relaxed">
+                 <div class="mt-0.5 text-primary-base"><i data-lucide="book-open" class="w-5 h-5"></i></div>
+                 <div>
+                    <h5 class="text-sm font-bold font-display text-text-main uppercase tracking-wide">Por que essa alternativa está correta?</h5>
+                    <p id="quiz-explicacao-text" class="text-xs md:text-sm mt-1 leading-relaxed">Explicação científica sobre a prática sustentável indicada.</p>
+                 </div>
+               </div>
+            </div>
+
+            <!-- Botão de Avanço de Fase -->
+            <div class="flex justify-end mt-4">
+               <button id="quiz-btn-next" class="hidden px-6 py-3 bg-primary-base hover:bg-primary-hover text-white text-xs font-bold uppercase tracking-wider rounded-xl cursor-pointer flex items-center gap-2 shadow shadow-primary-glow">
+                 Avançar Questão <i data-lucide="arrow-right" class="w-4 h-4"></i>
+               </button>
+            </div>
+
+          </div>
+
+          <!-- PASSO III: PLACAR DE RESULTADOS -->
+          <div id="quiz-step-results" class="hidden flex flex-col items-center text-center py-6 gap-6">
+            <div class="p-5 bg-yellow-500/10 text-yellow-500 rounded-full glow-active">
+              <i data-lucide="award" class="w-16 h-16"></i>
+            </div>
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-widest text-text-muted">Pontuação Geral Alcançada</span>
+              <h3 id="quiz-score-num" class="text-5xl md:text-6xl font-mono font-black text-primary-base mt-2">
+                5 / 5
+              </h3>
+              <p id="quiz-score-veredicto" class="text-sm text-text-muted mt-3 max-w-lg leading-relaxed">
+                Excelente! Você possui completo controle teórico e agronômico sobre o solo e biodiversidade.
+              </p>
+            </div>
+            
+            <div class="flex gap-4 pt-2">
+              <button id="quiz-btn-reset" class="px-6 py-3 bg-bg-card hover:bg-border-color text-text-main border border-border-color text-xs font-bold uppercase tracking-wider rounded-xl cursor-pointer flex items-center gap-2 transition">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Refazer Desafio
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- SECTION: ESTATÍSTICAS E GRÁFICOS DO AGRO 2026 -->
+    <section id="section-estatisticas" class="py-20 bg-bg-base">
+      <div class="max-w-7xl mx-auto px-4 md:px-8">
+        
+        <!-- Cabeçalho -->
+        <div class="scroll-animate-header text-center max-w-2xl mx-auto mb-16">
+          <span class="text-xs font-bold uppercase tracking-widest text-primary-base">Dados Empíricos Reais</span>
+          <h2 class="text-3xl md:text-4xl font-extrabold font-display tracking-tight mt-2 text-text-main">Métricas do Agro-Futuro</h2>
+          <p class="text-sm md:text-base text-text-muted mt-3 leading-relaxed">O Paraná lidera adorações de práticas sustentáveis. Monitore a redução gradual de perdas hidricas rurais e emissões de carbono com os gráficos interativos abaixo.</p>
+        </div>
+
+        <!-- Seletor Interativo de Gráficos (Dashboard Toggles) -->
+        <div class="scroll-animate-content flex justify-center gap-2 mb-10 max-w-sm mx-auto p-1.5 bg-bg-card rounded-2xl border border-border-color">
+          <button class="stat-mode-btn flex-1 py-2 text-xs font-bold tracking-wide uppercase rounded-xl cursor-pointer bg-primary-base text-white transition-all" data-metric="carbono">
+            Pegada Carbono
+          </button>
+          <button class="stat-mode-btn flex-1 py-2 text-xs font-bold tracking-wide uppercase rounded-xl cursor-pointer bg-bg-card text-text-main transition-all" data-metric="agua">
+            Economia Água
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch scroll-animate-content">
+          
+          <!-- Gráfico de Linha/Barras SVG Dinâmico (Esquerda) -->
+          <div class="lg:col-span-7 card-glass p-6 md:p-8 flex flex-col gap-4">
+            <div class="flex justify-between items-center pb-2 border-b border-border-color">
+              <h4 class="text-sm font-bold font-display uppercase tracking-wider text-text-main">
+                Transição Ecológica de Rendimento Anual
+              </h4>
+              <span class="text-[10px] bg-primary-glow text-primary-base font-mono font-bold px-2 py-0.5 rounded">SVG Interativo</span>
+            </div>
+            
+            <div id="stats-svg-barras" class="w-full flex items-center justify-center p-2 rounded-xl text-text-main">
+               <!-- Ilustrado dinamicamente via script.js -->
+            </div>
+
+            <p class="text-xs text-text-muted mt-3 leading-normal">
+              *Eixo horizontal representa as fases evolutivas de adequação sustentável da fazenda produtiva. Eixo vertical quantifica as frações absolutas de emissões de carbono (Tons) e rebaixamento hídrico direto.
+            </p>
+          </div>
+
+          <!-- Gráfico Redondo/Donut Distribuição Fontes (Direita) -->
+          <div class="lg:col-span-5 card-glass p-6 md:p-8 flex flex-col gap-6 justify-between">
+            <div class="flex justify-between items-center pb-2 border-b border-border-color">
+              <h4 class="text-sm font-bold font-display uppercase tracking-wider text-text-main">
+                Poluição Relativa & Perda Hídrica
+              </h4>
+              <span class="text-[10px] bg-primary-glow text-primary-base font-mono font-bold px-2 py-0.5 rounded font-mono">Donut SVG</span>
+            </div>
+
+            <div id="stats-svg-rosca" class="w-full flex items-center justify-center py-4">
+              <!-- Renderizado dinamicamente por script.js de acordo com a aba carbono / agua -->
+            </div>
+
+            <div class="p-4 bg-bg-base rounded-2xl border border-border-color text-xs flex gap-3 text-text-muted leading-relaxed">
+              <div class="mt-0.5 text-primary-base"><i data-lucide="info" class="w-4 h-4"></i></div>
+              <p>O gráfico circular demonstra onde ocorrem as principais perdas. Sistemas de canhão e fertilizantes de nitrogênio inorgânico lideram as maiores pegadas negativas ambientais.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- FOOTER / RODAPÉ DO CONCURSO AGRINHO -->
+    <footer class="bg-bg-card border-t border-border-color py-12 text-sm text-text-muted mt-20 relative">
+      <div class="max-w-7xl mx-auto px-4 md:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+        
+        <!-- Identidade e Crédito Escolar -->
+        <div class="flex items-center gap-3">
+          <div class="p-2.5 bg-primary-base text-white rounded-xl">
+            <i data-lucide="sprout" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="font-extrabold font-display uppercase tracking-tight text-text-main text-md">Agro<span class="text-primary-base">Sustentável</span></span>
+            <p class="text-xs text-text-muted">Concurso Agrinho 2026 — Subcategoria 3 (Ensino Médio)</p>
+          </div>
+        </div>
+
+        <!-- Links Rápidos de Autoria -->
+        <div class="flex flex-col items-center md:items-end text-center md:text-right gap-1">
+          <span class="text-xs font-bold text-text-main">Estudante Relator — Ensino Médio Técnico</span>
+          <span class="text-xs text-text-muted flex items-center gap-1"><i data-lucide="database" class="w-3.5 h-3.5"></i> Tecnologia e Sustentabilidade</span>
+          <span class="text-[10px] text-text-muted mt-1 uppercase tracking-widest font-extrabold p-1 bg-border-color rounded">Paraná — Inovação no Campo</span>
+        </div>
+
+      </div>
+    </footer>
+
+
+    <!-- BOTÃO FLUTUANTE VOLTAR AO TOPO (STICKY BACK TO TOP) -->
+    <button id="btn-top" class="p-3 bg-primary-base hover:bg-primary-hover text-white rounded-full shadow-lg shadow-primary-glow cursor-pointer transition-all border border-primary-accent/20" title="Voltar ao início">
+      <i data-lucide="chevrons-up" class="w-5 h-5"></i>
+    </button>
+
+    <!-- Import do arquivo de script interativo do projeto -->
+    <script type="module" src="/src/script.js"></script>
+
+  </body>
+</html>
